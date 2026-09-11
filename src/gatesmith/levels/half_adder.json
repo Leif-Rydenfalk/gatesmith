@@ -1,0 +1,31 @@
+{
+  "name": "half_adder",
+  "title": "Half Adder",
+  "description": "Compute the two-bit sum of a and b: 'sum' = a XOR b and 'carry' = a AND b. One switch can now feed two gates: the splitter listens from behind only and emits forward, left and right. Crossing lanes? The crossover carries an east/west channel and a north/south channel that never mix.",
+  "hints": [
+    "Split each input once, then run one branch to the XOR gate and one to the AND gate.",
+    "Lanes may cross with a crossover; the horizontal channel rides east/west, the vertical channel rides north/south.",
+    "Feed each gate from two of its three input sides and leave the third empty."
+  ],
+  "budget": { "max_components": 80, "max_ticks": 800 },
+  "par_components": 50,
+  "inputs": [
+    { "name": "a", "x": 0, "y": 0 },
+    { "name": "b", "x": 0, "y": 6 }
+  ],
+  "outputs": [
+    { "name": "sum", "x": 12, "y": 0 },
+    { "name": "carry", "x": 12, "y": 4 }
+  ],
+  "initial": [],
+  "spec": {
+    "type": "truth_table",
+    "settle": 24,
+    "vectors": [
+      { "a": 0, "b": 0, "sum": 0, "carry": 0 },
+      { "a": 0, "b": 1, "sum": 1, "carry": 0 },
+      { "a": 1, "b": 0, "sum": 1, "carry": 0 },
+      { "a": 1, "b": 1, "sum": 0, "carry": 1 }
+    ]
+  }
+}

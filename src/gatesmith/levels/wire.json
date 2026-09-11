@@ -1,0 +1,23 @@
+{
+  "name": "wire",
+  "title": "First Contact",
+  "description": "Connect input 'a' to output 'out'. Wires broadcast only forward and listen from behind, left and right, so place them facing the direction the signal must travel. A signal advances one cell per tick.",
+  "hints": [
+    "Select a wire with op 'place', kind 'wire', facing 'E' to carry the signal east.",
+    "After wiring, 'set' a to 1 and 'tick' a few times, then read outputs in the observation.",
+    "Submit when the truth table holds for both values of a."
+  ],
+  "budget": { "max_components": 12, "max_ticks": 400 },
+  "par_components": 4,
+  "inputs": [ { "name": "a", "x": 0, "y": 0 } ],
+  "outputs": [ { "name": "out", "x": 5, "y": 0 } ],
+  "initial": [],
+  "spec": {
+    "type": "truth_table",
+    "settle": 8,
+    "vectors": [
+      { "a": 0, "out": 0 },
+      { "a": 1, "out": 1 }
+    ]
+  }
+}

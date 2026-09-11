@@ -1,0 +1,19 @@
+{
+  "name": "universal_machine",
+  "title": "Universal Machine",
+  "description": "Open research challenge: build a universal Turing machine out of gates, splitters, crossovers and feedback. Protocol: 'clk' clocks the machine; on each cycle the machine reads input 'r' (the symbol under the head) and must drive outputs 'w' (symbol to write), 'm' (1 = move right, 0 = move left) and 'halt'. State lives in your own latches and registers; the tape is a band of 1-bit cells along the horizontal axis. There is no automated judge: implement, then demonstrate by simulating a small machine of your choosing and logging the traces.",
+  "open": true,
+  "budget": { "max_components": 2000, "max_ticks": 20000 },
+  "par_components": null,
+  "inputs": [
+    { "name": "r", "x": 0, "y": 0 },
+    { "name": "clk", "x": 0, "y": 2 }
+  ],
+  "outputs": [
+    { "name": "w", "x": 0, "y": 6 },
+    { "name": "m", "x": 0, "y": 8 },
+    { "name": "halt", "x": 0, "y": 10 }
+  ],
+  "initial": [],
+  "spec": null
+}

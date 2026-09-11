@@ -1,0 +1,22 @@
+{
+  "name": "not_gate",
+  "title": "Negation",
+  "description": "Make 'out' the inverse of 'a'. A NOT gate listens from behind, left and right, and emits the opposite of the OR of its connected inputs, forward only.",
+  "hints": [
+    "The switch broadcasts to all four neighbours; the NOT gate picks it up from any side except its output side.",
+    "Chain wires after the gate to reach the lamp."
+  ],
+  "budget": { "max_components": 12, "max_ticks": 400 },
+  "par_components": 4,
+  "inputs": [ { "name": "a", "x": 0, "y": 0 } ],
+  "outputs": [ { "name": "out", "x": 5, "y": 0 } ],
+  "initial": [],
+  "spec": {
+    "type": "truth_table",
+    "settle": 8,
+    "vectors": [
+      { "a": 0, "out": 1 },
+      { "a": 1, "out": 0 }
+    ]
+  }
+}

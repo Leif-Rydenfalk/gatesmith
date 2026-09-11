@@ -1,0 +1,26 @@
+{
+  "name": "counter2",
+  "title": "Two-Bit Counter",
+  "description": "Build a counter that increments on every rising edge of clk and wraps from 3 back to 0. Outputs b1 b0 read the count in binary. This is sequential logic: state, edge detection and next-state logic composed together.",
+  "budget": { "max_components": 200, "max_ticks": 1600 },
+  "par_components": null,
+  "inputs": [ { "name": "clk", "x": 0, "y": 3 } ],
+  "outputs": [
+    { "name": "b1", "x": 0, "y": 7 },
+    { "name": "b0", "x": 0, "y": 9 }
+  ],
+  "initial": [],
+  "spec": {
+    "type": "sequence",
+    "steps": [
+      { "set": { "clk": 0 }, "ticks": 8, "expect": { "b1": 0, "b0": 0 } },
+      { "set": { "clk": 1 }, "ticks": 14, "expect": { "b1": 0, "b0": 1 } },
+      { "set": { "clk": 0 }, "ticks": 8, "expect": { "b1": 0, "b0": 1 } },
+      { "set": { "clk": 1 }, "ticks": 14, "expect": { "b1": 1, "b0": 0 } },
+      { "set": { "clk": 0 }, "ticks": 8, "expect": { "b1": 1, "b0": 0 } },
+      { "set": { "clk": 1 }, "ticks": 14, "expect": { "b1": 1, "b0": 1 } },
+      { "set": { "clk": 0 }, "ticks": 8, "expect": { "b1": 1, "b0": 1 } },
+      { "set": { "clk": 1 }, "ticks": 14, "expect": { "b1": 0, "b0": 0 } }
+    ]
+  }
+}

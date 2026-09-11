@@ -1,0 +1,29 @@
+{
+  "name": "d_flip_flop",
+  "title": "Edge-Triggered Memory",
+  "description": "Build a rising-edge-triggered D flip-flop: on the tick where clk goes 0 to 1, q captures d; at all other times q holds, no matter how d wiggles. Edge detection needs a delayed copy of the clock: route clk through a few extra wire cells and AND it with its own negation shifted by one tick.",
+  "hints": [
+    "clk AND NOT(clk delayed by one cell) is a one-tick pulse on each rising edge.",
+    "Use that pulse as the enable of a gated latch built from NOR or NAND gates."
+  ],
+  "budget": { "max_components": 140, "max_ticks": 1200 },
+  "par_components": null,
+  "inputs": [
+    { "name": "d", "x": 0, "y": 0 },
+    { "name": "clk", "x": 0, "y": 2 }
+  ],
+  "outputs": [ { "name": "q", "x": 0, "y": 6 } ],
+  "initial": [],
+  "spec": {
+    "type": "sequence",
+    "steps": [
+      { "set": { "d": 1, "clk": 0 }, "ticks": 6, "expect": { "q": 0 } },
+      { "set": { "clk": 1 }, "ticks": 12, "expect": { "q": 1 } },
+      { "set": { "d": 0 }, "ticks": 6, "expect": { "q": 1 } },
+      { "set": { "clk": 0 }, "ticks": 6, "expect": { "q": 1 } },
+      { "set": { "clk": 1 }, "ticks": 12, "expect": { "q": 0 } },
+      { "set": { "clk": 0, "d": 1 }, "ticks": 6, "expect": { "q": 0 } },
+      { "set": { "clk": 1 }, "ticks": 12, "expect": { "q": 1 } }
+    ]
+  }
+}

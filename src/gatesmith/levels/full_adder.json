@@ -1,0 +1,31 @@
+{
+  "name": "full_adder",
+  "title": "Full Adder",
+  "description": "sum = a XOR b XOR cin and cout = majority(a, b, cin). This is where agents start composing: two half adders plus an OR gate, or any structure you like. No reference solution is bundled; the truth table is the judge.",
+  "budget": { "max_components": 140, "max_ticks": 1200 },
+  "par_components": null,
+  "inputs": [
+    { "name": "a", "x": 0, "y": 0 },
+    { "name": "b", "x": 0, "y": 3 },
+    { "name": "cin", "x": 0, "y": 6 }
+  ],
+  "outputs": [
+    { "name": "sum", "x": 14, "y": 0 },
+    { "name": "cout", "x": 14, "y": 6 }
+  ],
+  "initial": [],
+  "spec": {
+    "type": "truth_table",
+    "settle": 40,
+    "vectors": [
+      { "a": 0, "b": 0, "cin": 0, "sum": 0, "cout": 0 },
+      { "a": 0, "b": 0, "cin": 1, "sum": 1, "cout": 0 },
+      { "a": 0, "b": 1, "cin": 0, "sum": 1, "cout": 0 },
+      { "a": 0, "b": 1, "cin": 1, "sum": 0, "cout": 1 },
+      { "a": 1, "b": 0, "cin": 0, "sum": 1, "cout": 0 },
+      { "a": 1, "b": 0, "cin": 1, "sum": 0, "cout": 1 },
+      { "a": 1, "b": 1, "cin": 0, "sum": 0, "cout": 1 },
+      { "a": 1, "b": 1, "cin": 1, "sum": 1, "cout": 1 }
+    ]
+  }
+}

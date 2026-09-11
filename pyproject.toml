@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gatesmith"
+version = "0.1.0"
+description = "A Turing-complete digital-logic sandbox game built for AI agents - headless, deterministic, fully simulated."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Leif Rydenfalk" }]
+keywords = ["ai-agents", "game", "turing-complete", "logic-gates", "reinforcement-learning", "benchmark"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment :: Simulation",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+gym = ["gymnasium"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+gatesmith = "gatesmith.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Leif-Rydenfalk/gatesmith"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gatesmith = ["levels/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,31 @@
+{
+  "name": "sr_latch",
+  "title": "The First Memory",
+  "description": "Build an SR latch from two cross-coupled NOR gates: one bit of state that survives after its inputs go quiet. r=1 resets (q=0), s=1 sets (q=1), and when both are 0 the latch must hold whatever it held. Feedback loops are fully supported by the simulator; the loop delay is one tick per cell in the loop, and a splitter's side outputs will feed anything listening next to them, so keep feedback lanes clear of fan-out.",
+  "hints": [
+    "NOR_Q = NOR(r, qbar) and NOR_QBAR = NOR(s, q): each gate takes the other's output as an input.",
+    "One feedback path runs through the middle; the other climbs over the q lane through a crossover.",
+    "A splitter sprays forward, left AND right: never run a feedback lane through a splitter's side output.",
+    "Give each step enough ticks for both loops to settle before you rely on the outputs."
+  ],
+  "budget": { "max_components": 48, "max_ticks": 800 },
+  "par_components": 22,
+  "inputs": [
+    { "name": "r", "x": 2, "y": 0 },
+    { "name": "s", "x": 2, "y": 4 }
+  ],
+  "outputs": [
+    { "name": "q", "x": 8, "y": 0 },
+    { "name": "qbar", "x": 8, "y": 4 }
+  ],
+  "initial": [],
+  "spec": {
+    "type": "sequence",
+    "steps": [
+      { "set": { "r": 0, "s": 1 }, "ticks": 20, "expect": { "q": 1, "qbar": 0 } },
+      { "set": { "s": 0 }, "ticks": 20, "expect": { "q": 1, "qbar": 0 } },
+      { "set": { "r": 1 }, "ticks": 20, "expect": { "q": 0, "qbar": 1 } },
+      { "set": { "r": 0 }, "ticks": 20, "expect": { "q": 0, "qbar": 1 } }
+    ]
+  }
+}

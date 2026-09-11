@@ -1,0 +1,27 @@
+{
+  "name": "and_gate",
+  "title": "Conjunction",
+  "description": "Make 'out' = a AND b. Gates count every present neighbour on a listened side as an input (an empty cell is not an input; a connected wire carrying 0 is an input with value 0). Feed the two switches into two different sides of one AND gate.",
+  "hints": [
+    "A wire facing E listens from W, N and S, so an L-corner is just a wire with a different facing.",
+    "Put the AND gate between the lanes and feed it from its north and south sides."
+  ],
+  "budget": { "max_components": 24, "max_ticks": 400 },
+  "par_components": 9,
+  "inputs": [
+    { "name": "a", "x": 0, "y": -1 },
+    { "name": "b", "x": 0, "y": 1 }
+  ],
+  "outputs": [ { "name": "out", "x": 6, "y": 0 } ],
+  "initial": [],
+  "spec": {
+    "type": "truth_table",
+    "settle": 12,
+    "vectors": [
+      { "a": 0, "b": 0, "out": 0 },
+      { "a": 0, "b": 1, "out": 0 },
+      { "a": 1, "b": 0, "out": 0 },
+      { "a": 1, "b": 1, "out": 1 }
+    ]
+  }
+}

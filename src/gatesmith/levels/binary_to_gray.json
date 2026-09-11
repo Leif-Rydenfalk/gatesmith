@@ -1,0 +1,30 @@
+{
+  "name": "binary_to_gray",
+  "title": "Gray Code",
+  "description": "Convert the two-bit binary input (b1 b0) to Gray code: g1 = b1 and g0 = b1 XOR b0. The most significant bit passes through; the low bit is the parity of both.",
+  "hints": [
+    "g1 is a straight wire run. g0 needs one splitter on b1 and one XOR gate.",
+    "Watch latency: each cell adds one tick, so give long paths time to settle before checking outputs."
+  ],
+  "budget": { "max_components": 40, "max_ticks": 600 },
+  "par_components": 15,
+  "inputs": [
+    { "name": "b1", "x": 0, "y": 0 },
+    { "name": "b0", "x": 0, "y": 4 }
+  ],
+  "outputs": [
+    { "name": "g1", "x": 6, "y": 0 },
+    { "name": "g0", "x": 6, "y": 4 }
+  ],
+  "initial": [],
+  "spec": {
+    "type": "truth_table",
+    "settle": 14,
+    "vectors": [
+      { "b1": 0, "b0": 0, "g1": 0, "g0": 0 },
+      { "b1": 0, "b0": 1, "g1": 0, "g0": 1 },
+      { "b1": 1, "b0": 0, "g1": 1, "g0": 1 },
+      { "b1": 1, "b0": 1, "g1": 1, "g0": 0 }
+    ]
+  }
+}
